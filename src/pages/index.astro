@@ -1,0 +1,449 @@
+---
+import PostCard from '../components/PostCard.astro';
+import { getPublishedPosts } from '../components/post-helpers';
+import { CATEGORIES } from '../consts';
+import { siteCopy } from '../data/site-copy';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../utils/url';
+
+const allPosts = await getPublishedPosts();
+
+const MAX_FEATURED = 4;
+const MIN_DISPLAY = 2;
+
+const featuredPosts = allPosts.filter((post) => post.data.featured);
+let displayPosts = featuredPosts.slice(0, MAX_FEATURED);
+
+if (displayPosts.length < MIN_DISPLAY && allPosts.length > displayPosts.length) {
+  const usedIds = new Set(displayPosts.map((post) => post.id));
+  const fallbackPosts = allPosts.filter((post) => !usedIds.has(post.id));
+  displayPosts = [...displayPosts, ...fallbackPosts].slice(
+    0,
+    Math.min(3, allPosts.length),
+  );
+}
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__container">
+      <div class="hero__content">
+        <p class="eyebrow">{siteCopy.brand.subTagline}</p>
+        <h1 id="hero-title" class="hero__title">{siteCopy.home.heroTitle}</h1>
+        <p class="hero__lead">{siteCopy.home.heroLead}</p>
+
+        <p class="hero__motto">
+          <span class="hero__motto-brand">{siteCopy.brand.name}</span>
+          <span class="hero__motto-sep" aria-hidden="true">—</span>
+          <span>{siteCopy.brand.tagline}</span>
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href={url('/posts')}>
+            {siteCopy.home.allPostsLabel}
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn--ghost" href={url('/about')}>
+            {siteCopy.about.title}
+          </a>
+        </div>
+      </div>
+
+      <!-- Subtle decorative botanical line art -->
+      <svg
+        class="hero__botanical"
+        viewBox="0 0 280 340"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M150 328C144 252 146 184 176 112C194 68 220 34 254 14"
+          stroke="currentColor"
+          stroke-width="1.3"
+          stroke-linecap="round"
+        />
+        <path
+          d="M152 246C106 238 66 206 46 154C96 152 138 184 152 246Z"
+          stroke="currentColor"
+          stroke-width="1.2"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M151 244C116 218 86 190 62 162"
+          stroke="currentColor"
+          stroke-width="1"
+          stroke-linecap="round"
+          stroke-opacity="0.7"
+        />
+        <path
+          d="M161 178C194 142 232 126 268 128C248 168 210 192 161 178Z"
+          stroke="currentColor"
+          stroke-width="1.2"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M163 177C196 164 226 149 252 134"
+          stroke="currentColor"
+          stroke-width="1"
+          stroke-linecap="round"
+          stroke-opacity="0.7"
+        />
+        <path
+          d="M180 110C152 84 144 46 156 12C186 34 198 70 180 110Z"
+          stroke="currentColor"
+          stroke-width="1.2"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M179 107C172 78 166 52 159 26"
+          stroke="currentColor"
+          stroke-width="1"
+          stroke-linecap="round"
+          stroke-opacity="0.7"
+        />
+      </svg>
+    </div>
+  </section>
+
+  <!-- Brand Introduction & Pillars -->
+  <section class="intro-section" aria-labelledby="intro-title">
+    <div class="container intro-section__grid">
+      <div class="intro-section__heading">
+        <p class="eyebrow">TOPOS · 場所</p>
+        <h2 id="intro-title" class="intro-section__title">
+          {siteCopy.home.introTitle}
+        </h2>
+      </div>
+
+      <div class="intro-section__body">
+        <div class="intro-section__paragraphs">
+          {siteCopy.home.introBody.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+
+        <div class="pillars" aria-label="主要主題分類">
+          {
+            CATEGORIES.map((category, index) => (
+              <a
+                class="pillar-card"
+                href={url(`/posts/category/${category.slug}`)}
+              >
+                <div class="pillar-card__head">
+                  <span class="pillar-card__index" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span class="pillar-card__label">{category.label}</span>
+                  <span class="pillar-card__arrow" aria-hidden="true">
+                    →
+                  </span>
+                </div>
+                <p class="pillar-card__desc">{category.description}</p>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Articles -->
+  <section class="featured-section" aria-labelledby="featured-title">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">SELECTED NOTES</p>
+          <h2 id="featured-title" class="section-header__title">
+            {siteCopy.home.featuredTitle}
+          </h2>
+        </div>
+        <a class="text-link section-header__more" href={url('/posts')}>
+          <span>{siteCopy.home.allPostsLabel}</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      {
+        displayPosts.length > 0 ? (
+          <div
+            class:list={[
+              'post-grid',
+              { 'post-grid--single': displayPosts.length === 1 },
+            ]}
+          >
+            {displayPosts.map((post) => (
+              <PostCard post={post} headingLevel="h3" />
+            ))}
+          </div>
+        ) : (
+          <div class="empty-state">
+            <p class="empty-state__title">第一批筆記正在整理中</p>
+            <p class="empty-state__text">
+              陽光剛落在窗台上，新文章即將種下。歡迎先到關於頁面認識 Topos。
+            </p>
+            <div class="empty-state__action">
+              <a class="btn btn--ghost" href={url('/about')}>
+                {siteCopy.about.title}
+              </a>
+            </div>
+          </div>
+        )
+      }
+
+      {
+        displayPosts.length > 0 && (
+          <div class="featured-section__cta">
+            <a class="btn btn--ghost" href={url('/posts')}>
+              {siteCopy.home.allPostsLabel}
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(3.25rem, 8vw, 6.25rem) clamp(3rem, 6.5vw, 5rem);
+  }
+
+  .hero__container {
+    position: relative;
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 1;
+    max-width: 42rem;
+  }
+
+  .hero__title {
+    margin-top: 1.15rem;
+    font-size: clamp(1.85rem, 1.48rem + 1.45vw, 2.65rem);
+    line-height: 1.35;
+    letter-spacing: 0.03em;
+    color: var(--color-text);
+  }
+
+  .hero__lead {
+    margin-top: 1.35rem;
+    max-width: 34em;
+    font-size: var(--text-lg);
+    line-height: 1.88;
+    color: var(--color-muted);
+  }
+
+  .hero__motto {
+    margin-top: 1.55rem;
+    padding-left: 1rem;
+    border-left: 2px solid rgba(47, 74, 58, 0.35);
+    font-family: var(--font-serif);
+    font-size: var(--text-sm);
+    color: var(--color-primary);
+    line-height: 1.75;
+  }
+
+  .hero__motto-brand {
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  .hero__motto-sep {
+    margin-inline: 0.45rem;
+    opacity: 0.55;
+  }
+
+  .hero__actions {
+    margin-top: 2.1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .hero__botanical {
+    display: none;
+    position: absolute;
+    right: var(--gutter);
+    top: 50%;
+    transform: translateY(-52%);
+    width: 14.5rem;
+    height: auto;
+    color: var(--color-accent);
+    opacity: 0.15;
+    pointer-events: none;
+  }
+
+  @media (min-width: 860px) {
+    .hero__botanical {
+      display: block;
+    }
+  }
+
+  /* Brand Intro */
+  .intro-section {
+    border-top: 1px solid var(--color-border);
+    padding-block: clamp(3rem, 6.5vw, 4.75rem);
+    background-color: rgba(251, 249, 244, 0.52);
+  }
+
+  .intro-section__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.75rem, 4vw, 3.25rem);
+  }
+
+  .intro-section__title {
+    margin-top: 0.75rem;
+    font-size: var(--text-xl);
+    color: var(--color-primary);
+  }
+
+  .intro-section__paragraphs {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: var(--reading-max);
+    color: var(--color-text);
+  }
+
+  .pillars {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .pillar-card {
+    display: block;
+    padding: 1.2rem 1.35rem;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition:
+      border-color var(--duration-fast) var(--ease-calm),
+      transform var(--duration-fast) var(--ease-calm),
+      box-shadow var(--duration-fast) var(--ease-calm);
+  }
+
+  .pillar-card:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .pillar-card__head {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .pillar-card__index {
+    font-family: var(--font-serif);
+    font-size: var(--text-xs);
+    color: var(--color-accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pillar-card__label {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  .pillar-card__arrow {
+    margin-left: auto;
+    font-size: var(--text-sm);
+    color: var(--color-accent);
+    transition: transform var(--duration-fast) var(--ease-calm);
+  }
+
+  .pillar-card:hover .pillar-card__arrow {
+    transform: translateX(3px);
+  }
+
+  .pillar-card__desc {
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+    line-height: 1.75;
+  }
+
+  @media (min-width: 640px) {
+    .pillars {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 820px) {
+    .intro-section__grid {
+      grid-template-columns: minmax(15rem, 18.5rem) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+
+  /* Featured Section */
+  .featured-section {
+    border-top: 1px solid var(--color-border);
+    padding-top: clamp(3.25rem, 7vw, 5.25rem);
+  }
+
+  .section-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .section-header__title {
+    margin-top: 0.65rem;
+    font-size: var(--text-2xl);
+    color: var(--color-text);
+  }
+
+  .section-header__more {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .section-header__more {
+      display: inline-flex;
+    }
+  }
+
+  .post-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 720px) {
+    .post-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.75rem;
+    }
+
+    .post-grid--single {
+      grid-template-columns: minmax(0, 44rem);
+    }
+  }
+
+  .featured-section__cta {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  @media (min-width: 640px) {
+    .featured-section__cta {
+      display: none;
+    }
+  }
+</style>

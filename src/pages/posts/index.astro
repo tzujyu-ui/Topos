@@ -1,0 +1,80 @@
+---
+import CategoryTabs from '../../components/CategoryTabs.astro';
+import PostCard from '../../components/PostCard.astro';
+import {
+  getCategoryCounts,
+  getPublishedPosts,
+} from '../../components/post-helpers';
+import { siteCopy } from '../../data/site-copy';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { url } from '../../utils/url';
+
+const posts = await getPublishedPosts();
+const counts = getCategoryCounts(posts);
+---
+
+<BaseLayout
+  title="文章"
+  description={`瀏覽 ${siteCopy.brand.name} 的全部植物養護筆記與日常慢生活隨筆。`}
+>
+  <section class="archive-page container">
+    <header class="archive-header">
+      <p class="eyebrow">ARCHIVE · 全部筆記</p>
+      <h1 class="archive-header__title">文章</h1>
+      <p class="archive-header__lead">{siteCopy.brand.subTagline}</p>
+    </header>
+
+    <CategoryTabs activeSlug="all" counts={counts} />
+
+    {
+      posts.length > 0 ? (
+        <div class="archive-list">
+          {posts.map((post) => (
+            <PostCard post={post} headingLevel="h2" />
+          ))}
+        </div>
+      ) : (
+        <div class="empty-state">
+          <p class="empty-state__title">目前還沒有已發布的文章</p>
+          <p class="empty-state__text">
+            筆記正在整理發芽中，稍後再回來翻閱，或先到首頁看看品牌介紹。
+          </p>
+          <div class="empty-state__action">
+            <a class="btn btn--ghost" href={url('/')}>
+              回到首頁
+            </a>
+          </div>
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>
+
+<style>
+  .archive-page {
+    padding-top: clamp(2.75rem, 6vw, 4.5rem);
+  }
+
+  .archive-header {
+    max-width: 42rem;
+  }
+
+  .archive-header__title {
+    margin-top: 0.75rem;
+    font-size: var(--text-2xl);
+  }
+
+  .archive-header__lead {
+    margin-top: 0.75rem;
+    color: var(--color-muted);
+    font-size: var(--text-base);
+    line-height: 1.8;
+  }
+
+  .archive-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    max-width: 46rem;
+  }
+</style>

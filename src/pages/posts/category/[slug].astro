@@ -1,0 +1,95 @@
+---
+import CategoryTabs from '../../../components/CategoryTabs.astro';
+import PostCard from '../../../components/PostCard.astro';
+import {
+  getCategoryCounts,
+  getPublishedPosts,
+} from '../../../components/post-helpers';
+import { CATEGORIES, type Category } from '../../../consts';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { url } from '../../../utils/url';
+
+export function getStaticPaths() {
+  return CATEGORIES.map((category) => ({
+    params: { slug: category.slug },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: Category;
+}
+
+const { category } = Astro.props;
+const allPosts = await getPublishedPosts();
+const counts = getCategoryCounts(allPosts);
+const categoryPosts = allPosts.filter(
+  (post) => post.data.category === category.id,
+);
+---
+
+<BaseLayout title={category.label} description={category.description}>
+  <section class="archive-page container">
+    <header class="archive-header">
+      <p class="eyebrow">文章分類</p>
+      <h1 class="archive-header__title">{category.label}</h1>
+      <p class="archive-header__lead">{category.description}</p>
+    </header>
+
+    <CategoryTabs activeSlug={category.slug} counts={counts} />
+
+    {
+      categoryPosts.length > 0 ? (
+        <div class="archive-list">
+          {categoryPosts.map((post) => (
+            <PostCard post={post} headingLevel="h2" />
+          ))}
+        </div>
+      ) : (
+        <div class="empty-state">
+          <p class="empty-state__title">
+            「{category.label}」目前還沒有已發布的文章
+          </p>
+          <p class="empty-state__text">
+            新筆記正在慢慢書寫，先看看其他分類的文章吧。
+          </p>
+          <div class="empty-state__action">
+            <a class="btn btn--ghost" href={url('/posts')}>
+              瀏覽全部文章
+            </a>
+          </div>
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>
+
+<style>
+  .archive-page {
+    padding-top: clamp(2.75rem, 6vw, 4.5rem);
+  }
+
+  .archive-header {
+    max-width: 42rem;
+  }
+
+  .archive-header__title {
+    margin-top: 0.75rem;
+    font-size: var(--text-2xl);
+    color: var(--color-primary);
+  }
+
+  .archive-header__lead {
+    margin-top: 0.8rem;
+    color: var(--color-muted);
+    font-size: var(--text-base);
+    line-height: 1.85;
+  }
+
+  .archive-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    max-width: 46rem;
+  }
+</style>

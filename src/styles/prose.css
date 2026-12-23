@@ -1,0 +1,268 @@
+/* ==========================================================================
+   Topos Prose Typography — Long-form Traditional Chinese Editorial
+   ========================================================================== */
+
+.prose {
+  width: 100%;
+  max-width: var(--reading-max);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.88;
+  letter-spacing: 0.02em;
+  line-break: strict;
+  overflow-wrap: break-word;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
+}
+
+/* Paragraphs */
+.prose p {
+  margin-block: 1.5em;
+}
+
+/* Headings */
+.prose h2 {
+  margin-top: 2.75em;
+  margin-bottom: 0.9em;
+  padding-bottom: 0.45em;
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-serif);
+  font-size: clamp(1.32rem, 1.2rem + 0.48vw, 1.56rem);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+  color: var(--color-primary);
+  scroll-margin-top: 5.5rem;
+}
+
+.prose h3 {
+  margin-top: 2.15em;
+  margin-bottom: 0.7em;
+  font-family: var(--font-serif);
+  font-size: clamp(1.12rem, 1.05rem + 0.25vw, 1.26rem);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.025em;
+  color: var(--color-text);
+  scroll-margin-top: 5.5rem;
+}
+
+.prose h4 {
+  margin-top: 1.8em;
+  margin-bottom: 0.55em;
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+/* Emphasis */
+.prose strong {
+  font-weight: 600;
+  color: #1F2420;
+}
+
+.prose em {
+  font-style: italic;
+  color: #3B433A;
+}
+
+/* Links */
+.prose a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-decoration-color: rgba(79, 111, 82, 0.48);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition:
+    color var(--duration-fast) var(--ease-calm),
+    text-decoration-color var(--duration-fast) var(--ease-calm);
+}
+
+.prose a:hover {
+  color: var(--color-accent);
+  text-decoration-color: var(--color-accent);
+}
+
+/* Lists */
+.prose ul,
+.prose ol {
+  margin-block: 1.5em;
+  padding-inline-start: 1.55em;
+}
+
+.prose ul {
+  list-style-type: disc;
+}
+
+.prose ol {
+  list-style-type: decimal;
+}
+
+.prose li {
+  margin-block: 0.6em;
+  padding-inline-start: 0.2em;
+}
+
+.prose li::marker {
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.prose li > ul,
+.prose li > ol {
+  margin-block: 0.55em;
+}
+
+.prose li > p {
+  margin-block: 0.5em;
+}
+
+/* Blockquote */
+.prose blockquote {
+  margin-block: 2.1em;
+  margin-inline: 0;
+  padding: 1.25em 1.5em;
+  background-color: var(--color-surface);
+  border-inline-start: 3px solid var(--color-primary);
+  border-top: 1px solid rgba(228, 223, 210, 0.7);
+  border-right: 1px solid rgba(228, 223, 210, 0.7);
+  border-bottom: 1px solid rgba(228, 223, 210, 0.7);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-family: var(--font-serif);
+  color: #363D35;
+  line-height: 1.9;
+}
+
+.prose blockquote p {
+  margin-block: 0.75em;
+}
+
+.prose blockquote > :first-child {
+  margin-top: 0;
+}
+
+.prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* Horizontal Rule */
+.prose hr {
+  border: 0;
+  height: 1px;
+  margin-block: 2.75em;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--color-border-strong) 18%,
+    var(--color-border-strong) 82%,
+    transparent 100%
+  );
+}
+
+/* Inline Code & Code Blocks */
+.prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.87em;
+  padding: 0.14em 0.42em;
+  border-radius: 5px;
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  border: 1px solid rgba(47, 74, 58, 0.12);
+  word-break: break-word;
+}
+
+.prose pre {
+  margin-block: 1.9em;
+  padding: 1.15rem 1.35rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-subtle);
+  overflow-x: auto;
+  max-width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.7;
+  letter-spacing: 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.prose pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* Images & Figures */
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-block: 2.1em;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(228, 223, 210, 0.85);
+}
+
+.prose figure {
+  margin-block: 2.1em;
+  margin-inline: 0;
+}
+
+.prose figure img {
+  margin-block: 0;
+}
+
+.prose figcaption {
+  margin-top: 0.7rem;
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* Tables (Future-proof for Plant Care Comparisons) */
+.prose table {
+  width: 100%;
+  margin-block: 2em;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.prose th,
+.prose td {
+  padding: 0.72rem 0.9rem;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--color-primary);
+  background-color: var(--color-surface);
+  border-bottom-color: var(--color-border-strong);
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .prose blockquote {
+    padding: 1.05em 1.15em;
+  }
+
+  .prose pre {
+    padding: 0.95rem 1rem;
+  }
+}

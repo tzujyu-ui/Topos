@@ -1,0 +1,109 @@
+---
+import { CATEGORIES, type CategorySlug } from '../consts';
+import { url } from '../utils/url';
+
+interface Props {
+  activeSlug?: CategorySlug | 'all';
+  counts?: Record<string, number>;
+}
+
+const { activeSlug = 'all', counts } = Astro.props;
+
+const tabs = [
+  {
+    key: 'all' as const,
+    label: '全部',
+    href: url('/posts'),
+    count: counts?.all,
+  },
+  ...CATEGORIES.map((category) => ({
+    key: category.slug,
+    label: category.label,
+    href: url(`/posts/category/${category.slug}`),
+    count: counts?.[category.slug],
+  })),
+];
+---
+
+<nav class="category-tabs" aria-label="文章分類篩選">
+  <ul class="category-tabs__list">
+    {
+      tabs.map((tab) => {
+        const isActive = activeSlug === tab.key;
+        return (
+          <li class="category-tabs__item">
+            <a
+              href={tab.href}
+              class:list={['category-tabs__link', { 'is-active': isActive }]}
+              aria-current={isActive ? 'page' : undefined}
+            >
+              <span>{tab.label}</span>
+              {typeof tab.count === 'number' && (
+                <span class="category-tabs__count" aria-label={`${tab.count} 篇`}>
+                  {tab.count}
+                </span>
+              )}
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</nav>
+
+<style>
+  .category-tabs {
+    margin-block: 1.75rem 2.25rem;
+  }
+
+  .category-tabs__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .category-tabs__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 1.05rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border-strong);
+    background-color: var(--color-surface);
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    transition:
+      background-color var(--duration-fast) var(--ease-calm),
+      color var(--duration-fast) var(--ease-calm),
+      border-color var(--duration-fast) var(--ease-calm);
+  }
+
+  .category-tabs__link:hover {
+    border-color: var(--color-accent);
+    color: var(--color-primary);
+    background-color: var(--color-bg);
+  }
+
+  .category-tabs__link.is-active {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-surface);
+  }
+
+  .category-tabs__count {
+    font-size: 0.78em;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.78;
+  }
+
+  .category-tabs__link.is-active .category-tabs__count {
+    opacity: 0.88;
+  }
+</style>
