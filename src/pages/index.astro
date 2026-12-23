@@ -31,13 +31,6 @@ if (displayPosts.length < MIN_DISPLAY && allPosts.length > displayPosts.length) 
       <div class="hero__content">
         <p class="eyebrow">{siteCopy.brand.subTagline}</p>
         <h1 id="hero-title" class="hero__title">{siteCopy.home.heroTitle}</h1>
-        <p class="hero__lead">{siteCopy.home.heroLead}</p>
-
-        <p class="hero__motto">
-          <span class="hero__motto-brand">{siteCopy.brand.name}</span>
-          <span class="hero__motto-sep" aria-hidden="true">—</span>
-          <span>{siteCopy.brand.tagline}</span>
-        </p>
 
         <div class="hero__actions">
           <a class="btn btn--primary" href={url('/posts')}>
@@ -229,36 +222,8 @@ if (displayPosts.length < MIN_DISPLAY && allPosts.length > displayPosts.length) 
     color: var(--color-text);
   }
 
-  .hero__lead {
-    margin-top: 1.35rem;
-    max-width: 34em;
-    font-size: var(--text-lg);
-    line-height: 1.88;
-    color: var(--color-muted);
-  }
-
-  .hero__motto {
-    margin-top: 1.55rem;
-    padding-left: 1rem;
-    border-left: 2px solid rgba(47, 74, 58, 0.35);
-    font-family: var(--font-serif);
-    font-size: var(--text-sm);
-    color: var(--color-primary);
-    line-height: 1.75;
-  }
-
-  .hero__motto-brand {
-    font-weight: 600;
-    letter-spacing: 0.05em;
-  }
-
-  .hero__motto-sep {
-    margin-inline: 0.45rem;
-    opacity: 0.55;
-  }
-
   .hero__actions {
-    margin-top: 2.1rem;
+    margin-top: 2rem;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
