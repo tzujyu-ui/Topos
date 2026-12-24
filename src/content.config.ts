@@ -13,7 +13,7 @@ const posts = defineCollection({
       description: z.string(),
       pubDate: z.coerce.date(),
       updatedDate: z.coerce.date().optional(),
-      category: z.enum(['植物養護', '生活隨筆']),
+      category: z.enum(['植物養護', '生活隨筆', '旅遊札記']),
       tags: z.array(z.string()).default([]),
       featured: z.boolean().default(false),
       cover: image().optional(),

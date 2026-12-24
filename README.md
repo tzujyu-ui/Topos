@@ -58,7 +58,7 @@ Topos/
    | `description` | 是 | 文章摘要，顯示於文章列表與 RSS（字串） |
    | `pubDate` | 是 | 發布日期，建議 `YYYY-MM-DD` |
    | `updatedDate` | 否 | 修訂日期 |
-   | `category` | 是 | 僅限 `'植物養護'` 或 `'生活隨筆'` |
+   | `category` | 是 | 僅限 `'植物養護'`、`'生活隨筆'` 或 `'旅遊札記'` |
    | `tags` | 否 | 標籤陣列，預設 `[]` |
    | `featured` | 否 | 是否設為首頁精選，預設 `false` |
    | `cover` | 否 | 封面圖相對路徑（例如 `../../assets/posts/<slug>/cover.jpg`） |
