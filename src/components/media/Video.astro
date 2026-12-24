@@ -1,0 +1,45 @@
+---
+import { url } from '../../utils/url';
+
+interface Props {
+  src: string;
+  poster?: string;
+  caption?: string;
+  wide?: boolean;
+}
+
+const { src, poster, caption, wide = false } = Astro.props;
+
+function resolvePublicAsset(path: string): string {
+  const base = url('/');
+  if (base !== '/' && path.startsWith(base)) {
+    return url(path.slice(base.length));
+  }
+  return url(path);
+}
+
+const videoSrc = resolvePublicAsset(src);
+const posterSrc = poster?.trim() ? resolvePublicAsset(poster.trim()) : undefined;
+const trimmedCaption = caption?.trim();
+---
+
+<figure class:list={['media-video', { 'media-wide': wide }]}>
+  <div class="media-video__frame">
+    <video
+      class="media-video__player"
+      src={videoSrc}
+      poster={posterSrc}
+      controls
+      playsinline
+      preload="metadata"
+    >
+      您的瀏覽器不支援內嵌影片播放，可直接
+      <a href={videoSrc}>下載影片</a>。
+    </video>
+  </div>
+  {
+    trimmedCaption && (
+      <figcaption class="media-video__caption">{trimmedCaption}</figcaption>
+    )
+  }
+</figure>

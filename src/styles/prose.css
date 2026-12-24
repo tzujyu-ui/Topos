@@ -213,7 +213,7 @@
 }
 
 .prose figure {
-  margin-block: 2.1em;
+  margin-block: clamp(2.15rem, 4.5vw, 2.85rem);
   margin-inline: 0;
 }
 
@@ -221,12 +221,142 @@
   margin-block: 0;
 }
 
-.prose figcaption {
-  margin-top: 0.7rem;
+.prose figcaption,
+.prose .photo-grid__caption {
+  margin-top: 0.72rem;
+  margin-bottom: 0;
+  margin-inline: auto;
+  max-width: 44ch;
+  padding-inline: 0.25rem;
+  font-family: var(--font-sans);
   font-size: var(--text-xs);
+  line-height: 1.65;
+  letter-spacing: 0.03em;
   color: var(--color-muted);
   text-align: center;
-  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* Editorial Media Components (Figure, PhotoGrid, Video) */
+.prose {
+  --media-wide-max: 56em;
+  --media-gap-block: clamp(2.15rem, 4.5vw, 2.9rem);
+  --media-shadow:
+    0 10px 26px -20px rgba(47, 74, 58, 0.24),
+    0 1px 2px rgba(43, 43, 38, 0.05);
+}
+
+.prose .media-figure,
+.prose .photo-grid,
+.prose .media-video {
+  margin-block: var(--media-gap-block);
+  margin-inline: 0;
+}
+
+.prose :is(h2, h3, h4) + :is(.media-figure, .photo-grid, .media-video) {
+  margin-top: clamp(1.35rem, 2.8vw, 1.75rem);
+}
+
+.prose :is(.media-figure, .photo-grid, .media-video)
+  + :is(.media-figure, .photo-grid, .media-video) {
+  margin-top: clamp(1.4rem, 3vw, 1.9rem);
+}
+
+.prose .media-figure__frame {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(228, 223, 210, 0.9);
+  background-color: var(--color-surface-subtle);
+  box-shadow: var(--media-shadow);
+}
+
+.prose .media-figure__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.prose .media-video__frame {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background-color: #1F2420;
+  box-shadow: var(--media-shadow);
+}
+
+.prose .media-video__player {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  background-color: #1F2420;
+}
+
+.prose .media-video__player:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* PhotoGrid: single column <= 560px, 2 or 3 columns on wider screens */
+.prose .photo-grid__items {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.prose .photo-grid__items > * {
+  min-width: 0;
+  margin: 0;
+}
+
+.prose .photo-grid .media-figure,
+.prose .photo-grid figure {
+  margin: 0;
+}
+
+.prose .photo-grid figcaption {
+  margin-top: 0.55rem;
+  max-width: 34ch;
+}
+
+@media (min-width: 561px) {
+  .prose .photo-grid__items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.85rem, 1.8vw, 1.25rem);
+  }
+}
+
+@media (min-width: 720px) {
+  .prose .photo-grid--cols-3 .photo-grid__items {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Safe Wide Breakout — expands gracefully on desktop, never overflows on mobile */
+.prose :is(.media-figure, .photo-grid, .media-video).media-wide {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: 0;
+}
+
+@container post-stage (min-width: 43rem) {
+  .prose :is(.media-figure, .photo-grid, .media-video).media-wide {
+    --wide-width: min(var(--media-wide-max, 56em), 100cqi);
+    width: var(--wide-width);
+    max-width: none;
+    margin-inline: calc((100% - var(--wide-width)) / 2);
+  }
+
+  .prose .photo-grid .media-figure.media-wide,
+  .prose .photo-grid .media-video.media-wide {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: 0;
+  }
 }
 
 /* Tables (Future-proof for Plant Care Comparisons) */

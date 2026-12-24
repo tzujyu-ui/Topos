@@ -38,6 +38,18 @@ const readingMinutes = estimateReadingMinutes(post.body);
 const showUpdated =
   post.data.updatedDate &&
   post.data.updatedDate.valueOf() !== post.data.pubDate.valueOf();
+
+const coverTargetWidths = [640, 1080, 1440];
+const coverWidths = post.data.cover
+  ? (() => {
+      const w = post.data.cover.width;
+      const list = coverTargetWidths.filter((candidate) => candidate <= w);
+      if (w < coverTargetWidths[coverTargetWidths.length - 1] && !list.includes(w)) {
+        list.push(w);
+      }
+      return list.length > 0 ? list : [w];
+    })()
+  : [];
 ---
 
 <BaseLayout
@@ -49,7 +61,7 @@ const showUpdated =
   ogImage={post.data.cover?.src}
   ogImageAlt={post.data.coverAlt ?? post.data.title}
 >
-  <article class="post-article container">
+  <article class="post-article">
     <div class="post-column">
       <nav class="post-breadcrumb" aria-label="文章路徑">
         <a href={url('/posts')}>文章</a>
@@ -107,8 +119,10 @@ const showUpdated =
             <Image
               src={post.data.cover}
               alt={post.data.coverAlt ?? post.data.title}
-              widths={[640, 1080]}
-              sizes="(max-width: 760px) 100vw, 720px"
+              widths={coverWidths}
+              sizes="(max-width: 760px) calc(100vw - 2.25rem), 720px"
+              loading="eager"
+              fetchpriority="high"
               class="post-cover__image"
             />
             {post.data.coverAlt && (
@@ -182,6 +196,9 @@ const showUpdated =
 
 <style>
   .post-article {
+    container: post-stage / inline-size;
+    width: 100%;
+    padding-inline: var(--gutter);
     padding-top: clamp(2.25rem, 5.5vw, 4rem);
   }
 
@@ -283,21 +300,33 @@ const showUpdated =
   }
 
   .post-cover {
-    margin: 0 0 2.5rem;
+    margin: 0 0 clamp(2.25rem, 4.5vw, 2.9rem);
   }
 
   .post-cover__image {
+    display: block;
     width: 100%;
     height: auto;
     border-radius: var(--radius-md);
-    border: 1px solid var(--color-border);
+    border: 1px solid rgba(228, 223, 210, 0.9);
+    background-color: var(--color-surface-subtle);
+    box-shadow:
+      0 10px 26px -20px rgba(47, 74, 58, 0.24),
+      0 1px 2px rgba(43, 43, 38, 0.05);
   }
 
   .post-cover__caption {
-    margin-top: 0.7rem;
+    margin-top: 0.72rem;
+    margin-inline: auto;
+    max-width: 44ch;
+    padding-inline: 0.25rem;
+    font-family: var(--font-sans);
     font-size: var(--text-xs);
+    line-height: 1.65;
+    letter-spacing: 0.03em;
     color: var(--color-muted);
     text-align: center;
+    text-wrap: pretty;
   }
 
   .post-content {

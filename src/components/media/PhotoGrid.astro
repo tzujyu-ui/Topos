@@ -1,0 +1,24 @@
+---
+interface Props {
+  cols?: 2 | 3;
+  wide?: boolean;
+  caption?: string;
+}
+
+const { cols = 2, wide = false, caption } = Astro.props;
+const safeCols = cols === 3 ? 3 : 2;
+const trimmedCaption = caption?.trim();
+---
+
+<div
+  class:list={[
+    'photo-grid',
+    `photo-grid--cols-${safeCols}`,
+    { 'media-wide': wide },
+  ]}
+>
+  <div class="photo-grid__items">
+    <slot />
+  </div>
+  {trimmedCaption && <p class="photo-grid__caption">{trimmedCaption}</p>}
+</div>
