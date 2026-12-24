@@ -1,35 +1,69 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { siteCopy } from '../data/site-copy';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../utils/url';
+
+const publicDirs = [
+  path.resolve(process.cwd(), 'public'),
+  fileURLToPath(new URL('../../public', import.meta.url)),
+];
+const publicDir = publicDirs.find((dir) => fs.existsSync(dir)) ?? publicDirs[0];
+const badgeCandidates = [
+  'about-logo.svg',
+  'about-logo.png',
+  'about-logo.webp',
+  'about-logo.jpg',
+  'about-logo.jpeg',
+];
+const detectedBadge = badgeCandidates.find((name) =>
+  fs.existsSync(path.join(publicDir, name))
+);
+const badgeHref = detectedBadge ? url(`/${detectedBadge}`) : null;
 ---
 
 <BaseLayout title={siteCopy.about.title} description={siteCopy.about.lead}>
   <section class="about-stage container" aria-labelledby="about-title">
     <div class="about-card">
       <div class="about-card__inner">
-        <svg
-          class="about-card__mark"
-          width="24"
-          height="24"
-          viewBox="0 0 128 128"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M28 96C28 55 53 28 96 24C94 65 69 92 28 96Z"
-            fill="currentColor"
-            fill-opacity="0.16"
-            stroke="currentColor"
-            stroke-width="3.5"
-            stroke-linejoin="round"
-          />
-          <path
-            d="M24 102C42 84 62 64 84 42"
-            stroke="currentColor"
-            stroke-width="3.5"
-            stroke-linecap="round"
-          />
-        </svg>
+        {
+          badgeHref ? (
+            <img
+              class="about-card__badge"
+              src={badgeHref}
+              alt={`${siteCopy.brand.name} 徽章`}
+              width="512"
+              height="512"
+              decoding="async"
+            />
+          ) : (
+            <svg
+              class="about-card__mark"
+              width="24"
+              height="24"
+              viewBox="0 0 128 128"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M28 96C28 55 53 28 96 24C94 65 69 92 28 96Z"
+                fill="currentColor"
+                fill-opacity="0.16"
+                stroke="currentColor"
+                stroke-width="3.5"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M24 102C42 84 62 64 84 42"
+                stroke="currentColor"
+                stroke-width="3.5"
+                stroke-linecap="round"
+              />
+            </svg>
+          )
+        }
 
         <h1 id="about-title" class="about-card__title">
           {siteCopy.about.title}
@@ -104,6 +138,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .about-card__inner {
     position: relative;
     z-index: 1;
+  }
+
+  .about-card__badge {
+    display: block;
+    width: clamp(6.25rem, 13vw, 8rem);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    margin: 0 auto clamp(1.35rem, 3vw, 1.75rem);
   }
 
   .about-card__mark {
